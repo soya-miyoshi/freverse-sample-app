@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+  <title>当番表</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <p id="status" role="status">読み込み中…</p>
+
+    <section id="now" hidden>
+      <h1>今週の当番</h1>
+      <p class="duty"><span id="duty"></span><span id="week" class="muted"></span></p>
+      <p id="duty-note" class="muted"></p>
+      <div class="actions">
+        <button type="button" id="announce" class="primary">チャンネルに知らせる</button>
+        <select id="planet" aria-label="知らせるチャンネル"></select>
+      </div>
+    </section>
+
+    <section id="next" hidden>
+      <h2>これから</h2>
+      <ol id="upcoming" class="rows"></ol>
+    </section>
+
+    <section id="mine" hidden>
+      <h2>自分の都合</h2>
+      <form id="note-form" class="inline">
+        <input id="note" maxlength="60" placeholder="例: 火曜は不在" aria-label="自分の都合">
+        <button type="submit">保存</button>
+      </form>
+    </section>
+
+    <section id="roster" hidden>
+      <h2>当番に入る人</h2>
+      <p class="muted">チェックした順に週ごとに回ります。</p>
+      <form id="roster-form">
+        <ul id="people" class="rows"></ul>
+        <div class="actions">
+          <button type="submit">当番表を保存</button>
+          <button type="button" id="more-people" hidden>もっと見る</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="recent" hidden>
+      <h2>チャンネルの最近の投稿</h2>
+      <ul id="posts" class="rows"></ul>
+    </section>
+  </main>
+</body>
+</html>
